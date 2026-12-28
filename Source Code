@@ -8,7 +8,7 @@ typealias Start = @convention(c) (UnsafeMutableRawPointer, Int32) -> Void
 
 let tapMaxTime = 0.25      // longest touch that counts as a tap (s)
 let secondTouchGap = 0.30  // max pause between tap and second touch (s)
-let holdTime = 0.03        // second touch must rest this long before sliding (s)
+var holdTime = UserDefaults.standard.object(forKey: "holdTime") as? Double ?? 0.12  // second touch must rest this long before sliding (s)
 let moveThreshold: Float = 0.012  // movement needed to start a drag
 
 var touching = false, armed = false, dragging = false
@@ -107,5 +107,80 @@ for i in 0..<CFArrayGetCount(devices) {
     unsafeBitCast(b, to: Register.self)(device, callback)
     unsafeBitCast(c, to: Start.self)(device, 0)
 }
-print("TapDrag is running. Press Control-C to quit.")
-CFRunLoopRun()
+// Menu bar icon with the hold time choices.
+class Menu: NSObject {
+    let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+    let choices = NSMenu()
+
+    override init() {
+        super.init()
+        item.button?.image = NSImage(systemSymbolName: "hand.draw", accessibilityDescription: "TapDrag")
+        for value in [0, 0.03, 0.05, 0.08, 0.10, 0.12, 0.15, 0.18, 0.25] {
+            let title = value == 0 ? "Off" : "\(Int((value * 1000).rounded())) ms"
+            let choice = NSMenuItem(title: title, action: #selector(pick(_:)), keyEquivalent: "")
+            choice.target = self
+            choice.representedObject = value
+            choices.addItem(choice)
+        }
+        let custom = NSMenuItem(title: "", action: #selector(askCustom), keyEquivalent: "")
+        custom.target = self
+        choices.addItem(custom)
+        refresh()
+        let menu = NSMenu()
+        let hold = NSMenuItem(title: "Hold Time", action: nil, keyEquivalent: "")
+        hold.submenu = choices
+        menu.addItem(hold)
+        menu.addItem(.separator())
+        menu.addItem(NSMenuItem(title: "Quit TapDrag", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        item.menu = menu
+    }
+
+    @objc func pick(_ sender: NSMenuItem) {
+        save(sender.representedObject as! Double)
+    }
+
+    @objc func askCustom() {
+        let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 200, height: 24))
+        field.stringValue = "\(Int((holdTime * 1000).rounded()))"
+        let alert = NSAlert()
+        alert.messageText = "Hold time in milliseconds"
+        alert.informativeText = "Enter a whole number from 0 to 1000."
+        alert.accessoryView = field
+        alert.addButton(withTitle: "Save")
+        alert.addButton(withTitle: "Cancel")
+        alert.window.initialFirstResponder = field
+        NSApp.activate(ignoringOtherApps: true)
+        if alert.runModal() != .alertFirstButtonReturn { return }
+        let text = field.stringValue.trimmingCharacters(in: .whitespaces)
+        if let ms = Int(text), (0...1000).contains(ms) {
+            save(Double(ms) / 1000)
+        } else {
+            NSSound.beep()
+        }
+    }
+
+    func save(_ value: Double) {
+        holdTime = value
+        UserDefaults.standard.set(value, forKey: "holdTime")
+        refresh()
+    }
+
+    // Tick the matching preset, or show the typed value on the Custom line.
+    func refresh() {
+        let ms = Int((holdTime * 1000).rounded())
+        var preset = false
+        for choice in choices.items.dropLast() {
+            let match = Int(((choice.representedObject as! Double) * 1000).rounded()) == ms
+            choice.state = match ? .on : .off
+            preset = preset || match
+        }
+        choices.items.last?.title = preset ? "Custom…" : "Custom (\(ms) ms)…"
+        choices.items.last?.state = preset ? .off : .on
+    }
+}
+
+let app = NSApplication.shared
+app.setActivationPolicy(.accessory)
+let menuBar = Menu()
+print("TapDrag is running.")
+app.run()
