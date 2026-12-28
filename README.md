@@ -26,7 +26,7 @@ Double-tap, rest your finger for the hold time (you can customize it for your li
 
 Click the hand icon in the menu bar to change **Hold Time** or quit.
 
-## Known limitations
+## Limitations
 
 - Dragging apps and aliases on the desktop may not work if you slide soon after the first tap.
 - It uses Apple's private `MultitouchSupport` framework, so a macOS update could break it.
