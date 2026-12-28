@@ -24,11 +24,10 @@ bash build_dmg.sh
 
 1. Open `TapDrag.dmg` and drag **TapDrag** into **Applications**.
 2. In **System Settings > Accessibility > Pointer Control > Trackpad Options**, turn off **Use trackpad for dragging**. Keep tap to click on.
-3. Open TapDrag and allow it under **Privacy & Security > Accessibility** (and **Input Monitoring** if asked), then open it again.
+3. Open TapDrag and allow it under **Privacy & Security > System & App Protection Override**, click **Allow System & App Protection Override** in the bottom left corner and press **OK** to everything, then open it again.
 4. Optional: add it under **General > Login Items** to start it at login.
 
 ## Usage
-
 Tap once, quickly touch again, rest your finger for the hold time, then slide. Lift to drop. If you slide right away, only the pointer moves.
 
 Click the hand icon in the menu bar to change **Hold Time** or quit.
