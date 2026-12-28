@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 
-SRC="TapDrag.swift"
+SRC="TapDrag 2.swift"
 [ -f "$SRC" ] || SRC=TapDrag.swift
 echo "Building from $SRC"
 rm -rf dist "TapDrag.dmg"
