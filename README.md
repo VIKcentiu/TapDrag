@@ -22,7 +22,7 @@ Tap, then touch again and slide to drag on a Mac trackpad. The drag is released 
 4. Optional: add it under **General > Login Items** to start it at login.
 
 ## Usage
-Tap once, quickly touch again, rest your finger for the hold time, then slide. Lift to drop. If you slide right away, only the pointer moves.
+Double-tap, rest your finger for the hold time (you can customize it for your liking or turn it off), then slide.
 
 Click the hand icon in the menu bar to change **Hold Time** or quit.
 
