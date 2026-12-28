@@ -38,7 +38,7 @@ Click the hand icon in the menu bar to change **Hold Time** or quit.
 - Dragging apps and aliases on the desktop may not work if you slide soon after the first tap.
 - It uses Apple's private `MultitouchSupport` framework, so a macOS update could break it.
 - You may need to restart it after sleep or after connecting another trackpad.
-- The app is only signed locally. After rebuilding, you may need to remove and re-add its Accessibility permission.
+- The app is not notarized. On another Mac, you may need to allow it under Privacy & Security → Open Anyway.
 
 ## Uninstall
 
