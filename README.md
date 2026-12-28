@@ -11,7 +11,6 @@ Tap, then touch again and slide to drag on a Mac trackpad. The drag is released 
 
 ## Requirements
 
-- macOS 11 or later (developed on a MacBook Pro M4)
 - Xcode Command Line Tools: `xcode-select --install`
 
 ## Build and install
