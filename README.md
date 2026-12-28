@@ -35,4 +35,4 @@ Click the hand icon in the menu bar to change **Hold Time** or quit.
 
 ## Uninstall
 
-Quit TapDrag from the menu bar, remove it from Login Items, and delete it from Applications.
+Quit TapDrag from the menu bar, remove it from **Login Items** and **System & App Protection Override**, and delete it from Applications.
