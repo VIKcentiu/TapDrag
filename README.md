@@ -14,13 +14,7 @@ Tap, then touch again and slide to drag on a Mac trackpad. The drag is released 
 - Xcode Command Line Tools: `xcode-select --install`
 - Accessibility permission
 
-## Build and install
-
-Keep `TapDrag.swift`, `TapDrag.icns` and `build_dmg.sh` in the same folder, then run:
-
-```bash
-bash build_dmg.sh
-```
+## Install
 
 1. Download and open `TapDrag.dmg` and drag **TapDrag** into **Applications**.
 2. In **System Settings > Accessibility > Pointer Control > Trackpad Options**, turn off **Use trackpad for dragging**. Keep tap to click on.
