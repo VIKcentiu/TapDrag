@@ -8,6 +8,7 @@ typealias Start = @convention(c) (UnsafeMutableRawPointer, Int32) -> Void
 
 let tapMaxTime = 0.25      // longest touch that counts as a tap (s)
 let secondTouchGap = 0.30  // max pause between tap and second touch (s)
+let holdTime = 0.03        // second touch must rest this long before sliding (s)
 let moveThreshold: Float = 0.012  // movement needed to start a drag
 
 var touching = false, armed = false, dragging = false
@@ -36,6 +37,10 @@ func update(count: Int, x: Float, y: Float, time: Double) {
         }
         travel = max(travel, hypot(x - startX, y - startY))
         if armed && !dragging && travel > moveThreshold {
+            if time - startTime < holdTime {
+                armed = false      // slid right away: just moving the pointer
+                return
+            }
             dragging = true
             post(.leftMouseDown)
         }
